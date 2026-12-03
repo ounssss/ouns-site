@@ -222,6 +222,26 @@ a{color:inherit}
 .scrap .s2{right:4%;top:6%;fill:var(--olive);rotate:12deg;width:11%}
 .scrap .s3{left:54%;top:66%;fill:var(--blue);rotate:24deg;width:9%}
 
+/* phone menu: three lines that drop the section links down */
+.top .end{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--brown);cursor:pointer;position:relative;border-radius:50%}
+.burger i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+.top.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.top.open .burger i:nth-child(2){opacity:0}
+.top.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.drop{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .drop{display:block;position:absolute;left:0;right:0;top:100%;background:var(--cream);box-shadow:0 18px 30px -18px rgba(61,34,14,.35);max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+  .top.open .drop{max-height:520px}
+  .drop ul{list-style:none;width:var(--wrap);margin:0 auto;padding:4px 0 18px}
+  .drop li{border-top:1px solid rgba(61,34,14,.18)}
+  .drop li:first-child{border-top:0}
+  .drop a{display:flex;justify-content:space-between;align-items:baseline;padding:15px 2px;font-size:20px;text-decoration:none}
+  .drop a .ar{font-size:18px;opacity:.7}
+  .top .end .btn{padding:9px 14px!important;font-size:14px!important}
+}
 footer{padding:40px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;opacity:.75}
 
@@ -302,7 +322,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a href="#contact">Contact</a>
       <a href="/catalog/">The Catalog</a>
     </nav>
-    <a class="btn solid" href="mailto:hello@ouns.ae" style="padding:10px 18px;font-size:15px"><svg><use href="#mail"/></svg>Email us</a>
+    <div class="end">
+      <a class="btn solid" href="https://wa.me/971507496867?text=Hi%20OUNS%2C%20I%27d%20like%20to%20ask%20about%20booking%20the%20booth%20for%20my%20event." target="_blank" rel="noopener" style="padding:10px 18px;font-size:15px"><svg><use href="#wa"/></svg>WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drop"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="drop" id="drop" role="navigation" aria-label="Menu">
+    <ul>
+      <li><a href="#about"><span>About</span><span class="ar">عن أُنس</span></a></li>
+      <li><a href="#how"><span>How it works</span><span class="ar">كيف يشتغل</span></a></li>
+      <li><a href="#strips"><span>The strips</span><span class="ar">الشرائط</span></a></li>
+      <li><a href="#faq"><span>Questions</span><span class="ar">أسئلة</span></a></li>
+      <li><a href="#contact"><span>Contact</span><span class="ar">تواصلوا معنا</span></a></li>
+      <li><a href="/catalog/"><span>The Catalog</span><span class="ar">الأرشيف</span></a></li>
+    </ul>
   </div>
 </header>
 
@@ -316,7 +349,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <p class="ar" dir="rtl">كشك تصوير بروح كلاسيكية لمناسباتكم وأماكنكم في الإمارات: أربع لقطات، وشريطان مطبوعان بين يديك في اللحظة نفسها.</p>
       </div>
       <div class="btns">
-        <a class="btn solid" href="mailto:hello@ouns.ae"><svg><use href="#mail"/></svg>hello@ouns.ae</a>
+        <a class="btn solid" href="https://wa.me/971507496867?text=Hi%20OUNS%2C%20I%27d%20like%20to%20ask%20about%20booking%20the%20booth%20for%20my%20event." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Book on WhatsApp</a>
+        <a class="btn line" href="mailto:hello@ouns.ae"><svg><use href="#mail"/></svg>hello@ouns.ae</a>
       </div>
       <p class="tag">made of memories · <span class="ar">صُنع من الذكريات</span></p>
     </div>
@@ -438,7 +472,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <li><span><b>Everyone leaves with printed strips</b><span class="ar" dir="rtl">ويغادر كل ضيف وصوره المطبوعة في يده</span></span></li>
       </ol>
       <p class="note">You book the booth; your guests just enjoy it.</p>
-      <a class="btn" href="mailto:hello@ouns.ae?subject=Booking%20OUNS%20for%20our%20event"><svg><use href="#mail"/></svg>Ask about your date</a>
+      <a class="btn" href="https://wa.me/971507496867?text=Hi%20OUNS%2C%20I%27d%20like%20to%20ask%20about%20booking%20the%20booth%20for%20my%20event." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask about your date</a>
     </div>
     <div class="way host">
       <h3>Host it at your venue <span class="ar" dir="rtl">استضيفوا أُنس في مكانكم</span></h3>
@@ -505,7 +539,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </details>
       <details>
         <summary><span>How much does it cost?</span><span class="ar" dir="rtl">كم التكلفة؟</span><i aria-hidden="true">+</i></summary>
-        <div class="ans pair"><p>It depends on your date, location and event. Send us the details by email and we'll come back with a quote.</p><p class="ar" dir="rtl">تعتمد على التاريخ والموقع ونوع المناسبة. أرسلوا لنا التفاصيل عبر البريد الإلكتروني، وسنعود إليكم بعرض السعر.</p></div>
+        <div class="ans pair"><p>It depends on your date, location and event. Send us the details on WhatsApp or by email and we'll come back with a quote.</p><p class="ar" dir="rtl">تعتمد على التاريخ والموقع ونوع المناسبة. أرسلوا لنا التفاصيل عبر الواتساب أو البريد الإلكتروني، وسنعود إليكم بعرض السعر.</p></div>
       </details>
       <details>
         <summary><span>Can the strip carry our names or event?</span><span class="ar" dir="rtl">هل يمكن وضع أسمائنا أو اسم المناسبة على الشريط؟</span><i aria-hidden="true">+</i></summary>
@@ -524,9 +558,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="contact" id="contact">
       <div>
         <h2>Tell us about your date. <span class="ar" dir="rtl">حدّثونا عن مناسبتكم.</span></h2>
-        <p>Send your date, location and number of guests. For hosting, tell us about your venue.</p>
+        <p>Private events: send your date, location and number of guests on WhatsApp. Venues, brands and press: email us.</p>
         <div class="btns">
-          <a class="btn solid" href="mailto:hello@ouns.ae"><svg><use href="#mail"/></svg>hello@ouns.ae</a>
+          <a class="btn solid" href="https://wa.me/971507496867?text=Hi%20OUNS%2C%20I%27d%20like%20to%20ask%20about%20booking%20the%20booth%20for%20my%20event." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>+971 50 749 6867</a>
+          <a class="btn line" href="mailto:hello@ouns.ae"><svg><use href="#mail"/></svg>hello@ouns.ae</a>
         </div>
         <p class="ig">Instagram: <a href="https://www.instagram.com/spreading.ouns/">@spreading.ouns</a> · TikTok: <a href="https://www.tiktok.com/@spreading.ouns">@spreading.ouns</a></p>
       </div>
@@ -620,6 +655,15 @@ document.documentElement.className='js';
     const drop = () => { if (id === null) return; id = null; s.classList.remove('drag'); };
     s.addEventListener('pointerup', drop); s.addEventListener('pointercancel', drop);
   });
+}
+</script>
+<script>
+{
+  const top=document.querySelector('.top'),b=document.getElementById('burger');
+  const set=o=>{top.classList.toggle('open',o);b.setAttribute('aria-expanded',o);};
+  b.addEventListener('click',()=>set(!top.classList.contains('open')));
+  document.querySelectorAll('#drop a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});
 }
 </script>
 </body>
