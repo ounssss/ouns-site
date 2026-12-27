@@ -118,6 +118,13 @@ main{width:min(460px,100% - 32px);margin:0 auto;padding:22px 0 60px;text-align:c
 .slots img{width:100%;height:100%;object-fit:cover;display:block;animation:drop .35s ease-out}
 @keyframes drop{from{opacity:0;transform:scale(1.15)}}
 
+/* where are you: printed on the strip */
+.where{display:block;margin:22px auto 0;max-width:300px;text-align:left}
+.where span{display:block;font-size:15px;margin-bottom:6px}
+.where input{width:100%;min-height:48px;padding:10px 16px;border:1.5px solid var(--brown);border-radius:12px;background:#fbf9f4;color:var(--brown);font:400 18px/1 Type,"Courier New",monospace;letter-spacing:.03em}
+.where input::placeholder{color:rgba(61,34,14,.35)}
+.where small{display:block;margin-top:6px;font-size:13px;opacity:.65}
+
 /* controls */
 .filters{display:flex;justify-content:center;gap:8px;margin:20px 0 0;flex-wrap:wrap}
 .filters button{min-height:44px;padding:8px 16px;border:1.5px solid var(--brown);border-radius:999px;font-size:15px;line-height:1.15;display:flex;flex-direction:column;align-items:center}
@@ -268,6 +275,10 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
   </div>
 
   <div id="setup">
+    <label class="where"><span>Where are you?</span>
+      <input id="place" type="text" maxlength="10" placeholder="Fujairah" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <small>Printed on your strip · <b id="left">10</b> left</small>
+    </label>
     <div class="filters" role="group" aria-label="Filter">
       <button data-f="bw" aria-pressed="true">B&amp;W</button>
       <button data-f="sepia" aria-pressed="false">Sepia</button>
@@ -407,7 +418,9 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     ['OUNS','·','DIGITAL'].forEach((t,i)=>x.fillText(t,30*S,(1700+i*34)*S));
     const d=new Date(),dd=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
     x.font=`400 ${22*S}px Type, "Courier New", monospace`;x.textAlign='right';
-    x.fillText(dd,(600-30)*S,1768*S);x.fillText('ouns.ae',(600-30)*S,1736*S);
+    x.fillText(dd,(600-30)*S,1768*S);
+    const place=($('place').value||'').trim().slice(0,10);
+    if(place)x.fillText(place,(600-30)*S,1736*S);
     stripCanvas=c;
     const img=$('stripImg');img.src=c.toDataURL('image/jpeg',.92);
     $('shoot').hidden=true;$('result').hidden=false;
@@ -484,6 +497,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     const up=()=>{id=null;out.style.cursor='';};
     out.addEventListener('pointerup',up);out.addEventListener('pointercancel',up);
   }
+  $('place').addEventListener('input',e=>{$('left').textContent=10-e.target.value.length;});
   $('start').addEventListener('click',shoot);
   $('dlStrip').addEventListener('click',()=>stripCanvas&&save(stripCanvas,'ouns-strip.jpg'));
   $('dlStory').addEventListener('click',()=>stripCanvas&&save(story(),'ouns-story.jpg'));
