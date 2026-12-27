@@ -14,7 +14,7 @@
 <style>
 /*
 VOICE: warm, playful, tactile, like stepping into the real booth.
-IDEA: the page is the booth: an olive velvet curtain opens on the camera, four flashes, a strip slides out of the slot.
+IDEA: the page is the booth: step inside to the mirror panel, lens and screen; four flashes; the strip slides out of the print slot.
 PICTURE: the live camera framed like the booth window, four little slots filling up, then the cream OUNS strip.
 COLOUR/TYPE: aged cream, espresso, olive velvet, walnut; SF Mada for words, Courier Prime where the machine types.
 LAYOUT: one centred column, phone first.
@@ -49,9 +49,22 @@ main{width:min(460px,100% - 32px);margin:0 auto;padding:22px 0 60px;text-align:c
 .lede.ar{font-size:19px;margin-top:4px}
 
 /* the booth window */
-.cabin{position:relative;margin:24px auto 0;padding:14px;background:var(--walnut);border-radius:6px;box-shadow:0 24px 40px -24px rgba(61,34,14,.55);
-  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),linear-gradient(180deg,#6a4a34,#4e3524)}
-.window{position:relative;aspect-ratio:552/396;overflow:hidden;background:#1d1611;border-radius:2px}
+/* inside the booth: the real interior column (light, mirror panel with lens, screen, print slot) */
+.cabin{position:relative;margin:22px auto 0;padding:0 12% 0;background:linear-gradient(90deg,#d4d1ca,#e3dfd6 18%,#e3dfd6 82%,#d4d1ca);border:10px solid #d4d1ca;border-bottom:0;
+  box-shadow:0 24px 40px -24px rgba(61,34,14,.45);overflow:hidden}
+.cabin.in{animation:stepin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepin{from{opacity:0;transform:scale(1.12)}}
+.cabin .ceil{height:34px;margin:0 -16%;background:linear-gradient(#2c1f18,#4a3a30 70%,#6b5a4c)}
+.cabin .drape{position:absolute;left:0;top:34px;bottom:56px;width:9%;background:linear-gradient(90deg,#55572f,#7a7c50 40%,#5a5c37 70%,#787a4e);box-shadow:inset -6px 0 10px -6px rgba(0,0,0,.4)}
+.cabin .lightbox{width:26%;aspect-ratio:44/30;margin:12px auto 10px;background:#d4d1ca;padding:4%;border-radius:2px}
+.cabin .lightbox i{display:block;width:100%;height:100%;background:radial-gradient(circle,#fffdf6,#f3ecdc 60%,#cfc9be)}
+.mirror{position:relative;padding:14px 14px 16px;background:linear-gradient(135deg,#f1eee8,#d8d3ca 45%,#ece8e1 55%,#cfc9be);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mirror .look{font-size:12px;color:#3d3833;opacity:.8;line-height:1}
+.mirror .look small{display:block;font:400 9px/1.3 Type,monospace;letter-spacing:.05em}
+.mirror .lensdot{width:22px;height:15px;margin:6px auto 10px;border-radius:8px;background:#141414;position:relative}
+.mirror .lensdot::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#2f3a44}
+.screen{padding:6px;background:#3c3f42;border-radius:3px;box-shadow:0 0 0 4px #d4d1ca}
+.window{position:relative;aspect-ratio:552/396;overflow:hidden;background:#1d1611;border-radius:1px}
 .window video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .f-bw video{filter:grayscale(1) contrast(1.18) brightness(1.04)}
 .f-sepia video{filter:grayscale(1) sepia(.75) contrast(1.1) brightness(1.03)}
@@ -61,24 +74,9 @@ main{width:min(460px,100% - 32px);margin:0 auto;padding:22px 0 60px;text-align:c
 .flashw{position:absolute;inset:0;background:#fffdf5;opacity:0;pointer-events:none}
 .flashw.pop{animation:flash .5s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-.lens{position:absolute;top:10px;left:50%;translate:-50% 0;font-size:13px;color:var(--cream);opacity:.85;pointer-events:none}
-
-/* olive velvet curtain over the window */
-.curtain{position:absolute;inset:14px;display:flex;pointer-events:none;z-index:3}
-.curtain i{flex:1;transition:transform .9s cubic-bezier(.6,.05,.25,1);
-  background:linear-gradient(90deg,#55572f,#7a7c50 18%,#5a5c37 32%,#7c7e52 50%,#5b5d38 66%,#787a4e 84%,#55572f);box-shadow:inset 0 -30px 40px -20px rgba(0,0,0,.35)}
-.curtain i:first-child{transform-origin:left;border-right:1px solid rgba(0,0,0,.25)}
-.curtain i:last-child{transform-origin:right}
-.open .curtain i:first-child{transform:translateX(-92%) scaleX(.5)}
-.open .curtain i:last-child{transform:translateX(92%) scaleX(.5)}
-.rail{position:absolute;left:8px;right:8px;top:6px;height:5px;border-radius:3px;background:linear-gradient(#f4f4f2,#a9a9a6,#e2e2df);z-index:4}
-
-/* four little slots */
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.slots span{aspect-ratio:552/396;background:rgba(249,241,229,.12);border:1px dashed rgba(249,241,229,.35);border-radius:2px;overflow:hidden}
-.slots img{width:100%;height:100%;object-fit:cover;display:block;animation:drop .35s ease-out}
-@keyframes drop{from{opacity:0;transform:scale(1.15)}}
-
+.lower{position:relative;height:64px;margin:0 0;background:#e3dfd6;display:grid;place-items:center}
+.lower .pslot{width:44%;height:9px;border-radius:2px;background:linear-gradient(#f4f4f2,#a9a9a6,#e2e2df);box-shadow:0 3px 0 #8f8f8b}
+.lower .checks{position:absolute;left:0;right:0;bottom:12px;height:6px;background:repeating-linear-gradient(90deg,#2a2622 0 6px,#e3dfd6 6px 12px);opacity:.75}
 /* the homepage booth drawing, as the intro */
 /* the booth: drawn from the real OUNS booth; flash fires four times, then a strip pops out of the print tray towards you */
 .booth{position:relative;justify-self:center;width:min(440px,100%)}
@@ -115,6 +113,11 @@ main{width:min(460px,100% - 32px);margin:0 auto;padding:22px 0 60px;text-align:c
 @media (max-width:520px){.intro .hint{margin-top:-160px;margin-bottom:140px}}
 @media (max-width:520px){.intro .booth{width:min(300px,100%);margin-bottom:190px}.intro .booth .out{width:84px}}
 
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.slots span{aspect-ratio:552/396;background:rgba(60,63,66,.12);border:1px dashed rgba(60,63,66,.35);border-radius:1px;overflow:hidden}
+.slots img{width:100%;height:100%;object-fit:cover;display:block;animation:drop .35s ease-out}
+@keyframes drop{from{opacity:0;transform:scale(1.15)}}
+
 /* controls */
 .filters{display:flex;justify-content:center;gap:8px;margin:20px 0 0;flex-wrap:wrap}
 .filters button{min-height:44px;padding:8px 16px;border:1.5px solid var(--brown);border-radius:999px;font-size:15px;line-height:1.15;display:flex;flex-direction:column;align-items:center}
@@ -130,9 +133,10 @@ main{width:min(460px,100% - 32px);margin:0 auto;padding:22px 0 60px;text-align:c
 .note .ar{display:block;font-size:15px}
 
 /* the strip coming out */
-.result{margin-top:28px}
+.result{margin-top:0}
+.result .slot{display:none}
 .slot{width:min(260px,62%);height:10px;margin:0 auto;background:#2a1d16;border-radius:5px;box-shadow:inset 0 3px 4px rgba(0,0,0,.5)}
-.print{width:min(220px,52%);margin:-4px auto 0;overflow:hidden;padding-bottom:20px}
+.print{width:min(220px,52%);margin:0 auto;overflow:hidden;padding-bottom:20px}
 .print img{display:block;width:100%;box-shadow:0 16px 26px -12px rgba(61,34,14,.45);transform:translateY(-102%);animation:out 2.6s cubic-bezier(.3,.9,.3,1) .2s forwards}
 @keyframes out{to{transform:translateY(0) rotate(-1.5deg)}}
 .actions{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:18px}
@@ -151,7 +155,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
   .count{font-size:72px}
 }
 @media (prefers-reduced-motion:reduce){
-  .curtain i,.print img,.slots img{transition:none;animation:none}
+  .print img,.slots img,.cabin.in{transition:none;animation:none}
   .print img{transform:none}
   .flashw.pop{animation:none}
 }
@@ -245,16 +249,23 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
   </div>
 
   <div class="cabin" id="cabin" hidden>
-    <span class="rail" aria-hidden="true"></span>
-    <div class="window f-bw" id="win">
-      <video id="cam" playsinline muted autoplay></video>
-      <div class="msg" id="msg" hidden></div>
-      <div class="lens ar" id="lens" hidden>شوف هني · look here</div>
-      <div class="count" id="count" aria-live="assertive"></div>
-      <div class="flashw" id="flash"></div>
+    <div class="ceil" aria-hidden="true"></div>
+    <i class="drape" aria-hidden="true"></i>
+    <div class="lightbox" aria-hidden="true"><i></i></div>
+    <div class="mirror">
+      <div class="look ar" aria-hidden="true">شوف هني<small>look here</small></div>
+      <div class="lensdot" aria-hidden="true"></div>
+      <div class="screen">
+        <div class="window f-bw" id="win">
+          <video id="cam" playsinline muted autoplay></video>
+          <div class="msg" id="msg" hidden></div>
+          <div class="count" id="count" aria-live="assertive"></div>
+          <div class="flashw" id="flash"></div>
+        </div>
+      </div>
+      <div class="slots" id="slots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
-    <div class="curtain" aria-hidden="true"><i></i><i></i></div>
-    <div class="slots" id="slots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="lower" aria-hidden="true"><span class="pslot"></span><span class="checks"></span></div>
   </div>
 
   <div id="setup">
@@ -321,9 +332,8 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     const ok=await openCam();
     $('enter').disabled=false;
     if(!ok)return;
-    $('intro').hidden=true;booth.hidden=false;void booth.offsetWidth;
-    requestAnimationFrame(()=>booth.classList.add('open'));
-    $('lens').hidden=false;
+    $('intro').hidden=true;booth.hidden=false;booth.classList.remove('in');void booth.offsetWidth;booth.classList.add('in');
+    
     $('setup').hidden=true;$('shoot').hidden=false;
   });
 
@@ -370,8 +380,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
       const im=new Image();im.src=c.toDataURL('image/jpeg',.7);im.alt='';slots[k].appendChild(im);
       await wait(900);
     }
-    $('lens').hidden=true;
-    booth.classList.remove('open');
+    
     await develop();
     $('start').disabled=false;busy=false;
   }
@@ -481,7 +490,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
   $('dlStory').addEventListener('click',()=>stripCanvas&&save(story(),'ouns-story.jpg'));
   $('again').addEventListener('click',()=>{
     $('result').hidden=true;$('shoot').hidden=false;slots.forEach(s=>s.innerHTML='');
-    booth.classList.add('open');$('lens').hidden=false;booth.scrollIntoView({behavior:'smooth',block:'center'});
+    booth.scrollIntoView({behavior:'smooth',block:'center'});
   });
 }
 </script>
