@@ -340,6 +340,8 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     $('enter').disabled=false;
     if(!ok)return;
     $('intro').hidden=true;booth.hidden=false;booth.classList.remove('in');void booth.offsetWidth;booth.classList.add('in');
+    document.querySelector('.lede').hidden=true;
+    setTimeout(()=>booth.scrollIntoView({behavior:'smooth',block:'center'}),60);
     
     $('setup').hidden=true;$('shoot').hidden=false;
   });
