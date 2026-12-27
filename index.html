@@ -155,6 +155,19 @@ a{color:inherit}
 
 /* strips: pink, draggable */
 .strips{background:var(--pink);padding:110px 0;position:relative;overflow:hidden}
+/* digital ouns teaser: brown band */
+.digi{background:var(--brown);color:var(--cream);padding:90px 0;position:relative;overflow:hidden}
+.digi::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.5;mix-blend-mode:soft-light;pointer-events:none}
+.digi .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative}
+.digi h2{font-size:clamp(34px,5vw,54px);line-height:1.08}
+.digi h2 .ar{display:block;font-size:.78em;margin-top:8px;line-height:1.3;text-align:left;font-weight:400}
+.digi p{margin-top:18px;max-width:480px;font-size:18px;opacity:.9}
+.digi .btn{margin-top:28px;background:var(--cream);color:var(--brown);border-color:var(--cream)}
+.digi .btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.digi .phone{justify-self:center;width:min(220px,70%);aspect-ratio:9/18;border-radius:30px;background:#1b120b;padding:12px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);rotate:4deg}
+.digi .phone .scr{width:100%;height:100%;border-radius:20px;background:var(--cream);display:grid;place-items:center;overflow:hidden}
+.digi .phone .strip{width:46%;rotate:-3deg}
+@media (max-width:900px){.digi .wrap{grid-template-columns:1fr}.digi{padding:70px 0}.digi .phone{width:min(180px,55%)}}
 .strips .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .strips h2.ar{text-align:left;margin-top:8px;font-size:clamp(28px,3.6vw,40px)}
 .strips p{font-size:19px;max-width:460px}
@@ -234,7 +247,7 @@ a{color:inherit}
 @media (max-width:900px){
   .burger{display:block}
   .drop{display:block;position:absolute;left:0;right:0;top:100%;background:var(--cream);box-shadow:0 18px 30px -18px rgba(61,34,14,.35);max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
-  .top.open .drop{max-height:520px}
+  .top.open .drop{max-height:720px}
   .drop ul{list-style:none;width:var(--wrap);margin:0 auto;padding:4px 0 18px}
   .drop li{border-top:1px solid rgba(61,34,14,.18)}
   .drop li:first-child{border-top:0}
@@ -525,6 +538,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
       <p class="hint">drag the strips around</p>
     </div>
+  </div>
+</section>
+
+<section class="digi" id="digital">
+  <div class="wrap">
+    <div>
+      <h2>No booth nearby? <span class="ar" dir="rtl">الكشك بعيد عنكم؟</span></h2>
+      <p>Digital OUNS is a little booth on your phone. Four frames, one strip, wherever you are.</p>
+      <a class="btn" href="/digital/">Try Digital OUNS</a>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="scr">
+      <div class="strip">
+        <div class="fr"><svg class="star" style="left:26%;top:14%;transform:rotate(-10deg);fill:#e8d3e2"><use href="#star"/></svg></div>
+        <div class="fr"><svg class="star" style="left:30%;top:16%;transform:rotate(12deg);fill:#9b8f57"><use href="#star"/></svg></div>
+        <div class="fr"><svg class="star" style="left:22%;top:10%;transform:rotate(-4deg);fill:#e1eaef"><use href="#star"/></svg></div>
+        <div class="fr"><svg class="star" style="left:28%;top:14%;transform:rotate(16deg);fill:#3d220e"><use href="#star"/></svg></div>
+        <div class="sstamp">OUNS · DIGITAL</div>
+      </div>
+    </div></div>
   </div>
 </section>
 
