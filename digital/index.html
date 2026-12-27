@@ -443,15 +443,6 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     sticker(x,sx-70,sy+760,78,-.3,'#9b8f57');
     sticker(x,sx+sw+40,sy+sh-120,64,.4,'#e1eaef');
     sticker(x,sx+18,sy+sh+6,56,-.15,'#3d220e');
-    // a small typed paper tag, the only words
-    const tw=300,th=96,tx=W/2-tw/2+80,ty=sy+sh+70;
-    x.save();x.translate(tx+tw/2,ty+th/2);x.rotate(.03);
-    x.shadowColor='rgba(40,25,10,.2)';x.shadowBlur=12;x.shadowOffsetY=5;
-    x.fillStyle='#fbf9f4';x.fillRect(-tw/2,-th/2,tw,th);x.shadowColor='transparent';
-    x.fillStyle='#3a332c';x.textAlign='center';
-    x.font='400 26px Type, "Courier New", monospace';x.fillText('made of memories',0,9);
-    x.restore();
-    tape(x,tx+tw-20,ty+4,90,34,.5,'rgba(155,143,87,.7)');
     return c;
   }
 
