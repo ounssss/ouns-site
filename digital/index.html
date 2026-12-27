@@ -454,15 +454,17 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     }
     paperGrain(x,W,H,.07);
     // the strip, straight, like a print laid on the table
-    const sh=1380,sw=sh/3,sx=(W-sw)/2,sy=200;
+    const sh=1380,sw=sh/3,sx=(W-sw)/2,sy=(H-sh)/2;
     x.save();x.shadowColor='rgba(40,25,10,.32)';x.shadowBlur=36;x.shadowOffsetY=16;
     x.drawImage(stripCanvas,sx,sy,sw,sh);x.restore();
-    tape(x,W/2+6,sy+8,190,52,-.04,'rgba(232,211,226,.86)');
+    tape(x,W/2+6,sy+8,190,52,-.04,'rgba(139,98,66,.82)');
     // a few stickers, as if from the booth
     sticker(x,sx+sw+58,sy+300,96,.22,'#e8d3e2');
     sticker(x,sx-70,sy+760,78,-.3,'#9b8f57');
     sticker(x,sx+sw+40,sy+sh-120,64,.4,'#e1eaef');
     sticker(x,sx+18,sy+sh+6,56,-.15,'#3d220e');
+    x.fillStyle='rgba(61,34,14,.75)';x.textAlign='right';x.font='400 26px Type, "Courier New", monospace';
+    x.fillText('ouns.ae/digital',W-56,H-64);
     return c;
   }
 
