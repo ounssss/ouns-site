@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital OUNS · أُنس الرقمي</title>
+<title>Digital OUNS</title>
 <meta name="description" content="A little OUNS photobooth on your phone. Four frames, one strip, nothing uploaded.">
-<meta property="og:title" content="Digital OUNS · أُنس الرقمي">
+<meta property="og:title" content="Digital OUNS">
 <meta property="og:description" content="Four frames, one strip. Step in.">
 <meta property="og:image" content="https://ouns.ae/assets/icon-512.png">
 <meta property="og:url" content="https://ouns.ae/digital/">
@@ -167,13 +167,12 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
 
 <header class="top">
   <a class="home" href="/" aria-label="OUNS home"><svg viewBox="0 0 548 510" aria-hidden="true"><use href="#ic"/></svg><span>Home</span></a>
-  <h1><span>Digital OUNS</span><span class="ar">أُنس الرقمي</span></h1>
+  <h1><span>Digital OUNS</span></h1>
   <span></span>
 </header>
 
 <main>
   <p class="lede">A little OUNS booth on your phone. Four frames, one strip.</p>
-  <p class="lede ar" dir="rtl">كشك أُنس في جوّالك: أربع لقطات وشريط واحد.</p>
 
   <div class="intro" id="intro">
 <div class="booth" id="booth" aria-hidden="true">
@@ -253,7 +252,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     <i class="drape" aria-hidden="true"></i>
     <div class="lightbox" aria-hidden="true"><i></i></div>
     <div class="mirror">
-      <div class="look ar" aria-hidden="true">شوف هني<small>look here</small></div>
+      <div class="look" aria-hidden="true"><small>look here</small></div>
       <div class="lensdot" aria-hidden="true"></div>
       <div class="screen">
         <div class="window f-bw" id="win">
@@ -270,19 +269,19 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
 
   <div id="setup">
     <div class="filters" role="group" aria-label="Filter">
-      <button data-f="bw" aria-pressed="true">B&amp;W <small class="ar">أبيض وأسود</small></button>
-      <button data-f="sepia" aria-pressed="false">Sepia <small class="ar">بنّي عتيق</small></button>
-      <button data-f="colour" aria-pressed="false">Colour <small class="ar">ملوّن</small></button>
+      <button data-f="bw" aria-pressed="true">B&amp;W</button>
+      <button data-f="sepia" aria-pressed="false">Sepia</button>
+      <button data-f="colour" aria-pressed="false">Colour</button>
     </div>
     <div class="cta">
       <button class="btn solid" id="enter">Start session</button>
     </div>
-    <p class="note">Experience the OUNS booth on the go, wherever you are.<span class="ar" dir="rtl">جرّبوا كشك أُنس أينما كنتم.</span></p>
+    <p class="note">Experience the OUNS booth on the go, wherever you are.</p>
   </div>
 
   <div id="shoot" hidden>
     <div class="cta"><button class="btn solid" id="start">Take the photos</button></div>
-    <p class="note">Four flashes, a few seconds apart.<span class="ar" dir="rtl">أربع ومضات، بين كل وحدة والثانية ثوانٍ قليلة.</span></p>
+    <p class="note">Four flashes, a few seconds apart.</p>
   </div>
 
   <div class="result" id="result" hidden>
@@ -290,18 +289,18 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
     <div class="print"><img id="stripImg" alt="Your OUNS photo strip"></div>
     <div class="actions">
       <div class="row">
-        <button class="btn solid" id="dlStrip">Save strip · <span class="ar">حفظ الشريط</span></button>
-        <button class="btn" id="dlStory">Story size · <span class="ar">للستوري</span></button>
+        <button class="btn solid" id="dlStrip">Save strip</button>
+        <button class="btn" id="dlStory">Story size</button>
       </div>
-      <p class="note">Share it and tag <b>@spreading.ouns</b>.<span class="ar" dir="rtl">شاركوه وسوّوا منشن لـ ‎@spreading.ouns</span></p>
-      <button class="again" id="again">Again · <span class="ar">مرة ثانية</span></button>
+      <p class="note">Share it and tag <b>@spreading.ouns</b>.</p>
+      <button class="again" id="again">Again</button>
     </div>
   </div>
 
-  <p class="real">Want the real booth at your event? <a href="https://wa.me/971507496867?text=Hi%20OUNS%2C%20I%27d%20like%20to%20ask%20about%20booking%20the%20booth%20for%20my%20event." target="_blank" rel="noopener">WhatsApp us</a><br><span class="ar" dir="rtl">تبون الكشك الحقيقي في مناسبتكم؟ <a href="https://wa.me/971507496867" target="_blank" rel="noopener">كلّمونا واتساب</a></span></p>
+  <p class="real">Want the real booth at your event? <a href="https://wa.me/971507496867?text=Hi%20OUNS%2C%20I%27d%20like%20to%20ask%20about%20booking%20the%20booth%20for%20my%20event." target="_blank" rel="noopener">WhatsApp us</a></p>
 </main>
 
-<footer>© 2026 OUNS · أُنس · <a href="/catalog/">The Catalog</a></footer>
+<footer>© 2026 OUNS · <a href="/catalog/">The Catalog</a></footer>
 
 <script>
 {
@@ -319,12 +318,12 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
   const say=(t)=>{msg.textContent=t;msg.hidden=!t;};
 
   async function openCam(){
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('This browser can’t open the camera. Try Safari or Chrome. · المتصفح ما يدعم الكاميرا.');return false;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('This browser can’t open the camera. Try Safari or Chrome.');return false;}
     try{
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
       cam.srcObject=stream;await cam.play().catch(()=>{});
       say('');return true;
-    }catch(e){say('Allow camera access to step in. · اسمحوا للكاميرا عشان تبدون.');return false;}
+    }catch(e){say('Allow camera access to step in.');return false;}
   }
 
   $('enter').addEventListener('click',async()=>{
