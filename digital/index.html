@@ -108,7 +108,10 @@ main{width:min(460px,100% - 32px);margin:0 auto;padding:22px 0 60px;text-align:c
 .intro .booth{width:min(380px,100%);margin:18px auto 200px}
 .intro .booth .out{width:100px;touch-action:none;cursor:grab}
 .intro .booth{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.intro .booth.gather .curtain{transform:scaleX(.8)}
+.intro .booth .curtain{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.intro .booth .curtain.held{transition:none}
+.intro .booth:hover .curtain{transform:none}
+.intro .booth .grab{position:absolute;top:7.9%;height:61.5%;left:6.4%;touch-action:none;cursor:ew-resize;z-index:1}
 .intro .hint{margin-top:-170px;margin-bottom:150px;font:400 13px/1 Type,monospace;opacity:.55}
 @media (max-width:520px){.intro .hint{margin-top:-160px;margin-bottom:140px}}
 @media (max-width:520px){.intro .booth{width:min(300px,100%);margin-bottom:190px}.intro .booth .out{width:84px}}
@@ -241,6 +244,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
   <rect x="14" y="14" width="412" height="392" fill="none" stroke="#bdb9b1" stroke-width="1.5"/>
 </svg>
       <div class="flash"></div>
+      <div class="grab" aria-hidden="true"></div>
       <div class="out">
         <div class="strip">
           <div class="fr"><svg class="star" style="left:27%;top:12%;transform:rotate(-8deg);fill:#e8d3e2"><use href="#star"/></svg></div>
@@ -251,7 +255,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
         </div>
       </div>
     </div>
-    <p class="hint" aria-hidden="true">tap the booth · drag the strip</p>
+    <p class="hint" aria-hidden="true">pull the curtain · tap for a flash</p>
   </div>
 
   <div class="cabin" id="cabin" hidden>
@@ -487,9 +491,22 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:0 16px 32px}
       hb.classList.add('go');timer=setTimeout(()=>out.classList.add('in'),still?0:4300);
     };
     play();
-    hb.addEventListener('mouseenter',()=>hb.classList.add('gather'));
-    hb.addEventListener('mouseleave',()=>hb.classList.remove('gather'));
-    hb.addEventListener('click',e=>{if(moved){moved=false;return;}if(out.contains(e.target))return;hb.classList.toggle('gather');play();});
+    // tap: one flash; every fourth flash prints a fresh strip
+    const bulb=hb.querySelector('.fbulb'),glow=hb.querySelector('.flash'),st=out.querySelector('.strip');let n=0;
+    const flash=()=>{hb.classList.remove('go');
+      [bulb,glow].forEach(el=>el.animate([{opacity:1},{opacity:0}],{duration:still?120:520,easing:'ease-out'}));
+      if(++n%4===0){out.classList.remove('in');out.style.translate='';st.style.animation='none';void st.offsetWidth;
+        st.style.animation='pop 1.6s cubic-bezier(.25,1.3,.4,1) .35s both';setTimeout(()=>out.classList.add('in'),2000);}
+    };
+    hb.addEventListener('click',e=>{if(moved){moved=false;return;}if(out.contains(e.target)||grab.contains(e.target))return;clearTimeout(timer);flash();});
+    // pull the curtain open or closed (folded at 0.45, drawn across the opening at 4.7)
+    const cur=hb.querySelector('.curtain'),grab=hb.querySelector('.grab');let k=1,k0,gx,gid=null,pulled=false;
+    const setK=v=>{k=Math.max(.45,Math.min(4.7,v));cur.style.transform='scaleX('+k+')';grab.style.width=(58*k/440*100+2)+'%';};
+    setK(1);
+    grab.addEventListener('pointerdown',e=>{gid=e.pointerId;grab.setPointerCapture(gid);gx=e.clientX;k0=k;pulled=false;cur.classList.add('held');});
+    grab.addEventListener('pointermove',e=>{if(e.pointerId!==gid)return;const dx=(e.clientX-gx)*440/hb.getBoundingClientRect().width;if(Math.abs(dx)>3)pulled=true;setK(k0+dx/58);});
+    const let_go=()=>{if(gid===null)return;gid=null;cur.classList.remove('held');if(!pulled)setK(k>1.5?1:4.7);};
+    grab.addEventListener('pointerup',let_go);grab.addEventListener('pointercancel',let_go);
     // drag the printed strip around
     let sx,sy,ox=0,oy=0,id=null;
     out.addEventListener('pointerdown',e=>{id=e.pointerId;out.setPointerCapture(id);sx=e.clientX;sy=e.clientY;
